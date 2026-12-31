@@ -23,7 +23,9 @@ import (
 )
 
 var (
-	licenseRegexp = regexp.MustCompile(`^(?i)((UN)?LICEN(S|C)E|COPYING|README|NOTICE).*$`)
+	licenseRegexp = regexp.MustCompile(
+		`(?i)^(((UN)?LICEN(S|C)E|COPYING|README|NOTICE).*|` +
+			`[A-Z0-9]+([._-][A-Z0-9]+)*[-_. ](UN)?LICEN(S|C)E(\.(txt|md|rst))?)$`)
 )
 
 // FindCandidates returns the candidate file path of the license for this package.

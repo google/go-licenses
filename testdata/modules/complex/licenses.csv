@@ -81,6 +81,7 @@ github.com/munnerz/goautoneg,https://github.com/munnerz/goautoneg/blob/a7dc8b61c
 github.com/oklog/run,https://github.com/oklog/run/blob/v1.1.0/LICENSE,Apache-2.0
 github.com/onsi/ginkgo/v2,https://github.com/onsi/ginkgo/blob/v2.11.0/LICENSE,MIT
 github.com/onsi/gomega,https://github.com/onsi/gomega/blob/v1.27.8/LICENSE,MIT
+github.com/onsi/gomega/matchers/support/goraph,https://github.com/onsi/gomega/blob/v1.27.8/matchers/support/goraph/MIT.LICENSE,MIT
 github.com/pavlo-v-chernykh/keystore-go/v4,https://github.com/pavlo-v-chernykh/keystore-go/blob/v4.4.1/LICENSE,MIT
 github.com/pierrec/lz4,https://github.com/pierrec/lz4/blob/v2.6.1/LICENSE,BSD-3-Clause
 github.com/pkg/errors,https://github.com/pkg/errors/blob/v0.9.1/LICENSE,BSD-2-Clause
