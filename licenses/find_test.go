@@ -135,3 +135,42 @@ func TestFindCandidates(t *testing.T) {
 		})
 	}
 }
+
+func TestFindCandidatesPrefixedLicense(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		want bool
+	}{
+		{"MIT-LICENSE.txt", true},
+		{"MIT.LICENSE", true},
+		{"apache-2.0-license", true},
+		{"BSD_licence.txt", true},
+		{"MIT-LICENSE.md", true},
+		{"MIT-LICENSE.rst", true},
+		{"my-licenser.txt", false},
+		{"foo-license.go", false},
+		{"app-README", false},
+		{"app-NOTICE", false},
+		{"mylicense.txt", false},
+		{"LICENSE.custom", true}, // Preserve the original prefix behavior.
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			dir := t.TempDir()
+			path := filepath.Join(dir, test.name)
+			if err := os.WriteFile(path, []byte("license text"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			got, err := FindCandidates(dir, dir)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var want []string
+			if test.want {
+				want = []string{path}
+			}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("FindCandidates() mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
